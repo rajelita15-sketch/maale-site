@@ -84,6 +84,7 @@ input[type=tel]{direction:ltr;text-align:right}.two{display:grid;grid-template-c
 
 footer{background:var(--g);color:#d3d8d8;font-size:16px;padding:0 var(--x) 48px;display:grid;gap:16px}
 footer::before{content:"";border-top:1px solid #5b6367;margin-bottom:16px}
+footer .by{display:flex;flex-wrap:wrap;align-items:center;gap:0 .35em}footer .by b{color:#fff;font-weight:600}footer .by a{color:#fff;padding-block:10px;margin-inline-start:.8em;text-underline-offset:4px}
 footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}footer nav a{padding-block:10px}footer :focus-visible{outline-color:#fff}
 
 @media(max-width:420px){header .btn{padding:8px 17px}}
@@ -205,7 +206,7 @@ fieldset:not([hidden]){animation:slide .5s var(--e)}@keyframes slide{from{opacit
 </div>
 </main>
 <div class="gates" id="gates" aria-hidden="true"><i></i><i></i></div>
-<footer><nav aria-label="תחתון"><a href="#top">מעלה</a><a href="#fault">בזמן תקלה</a><a href="#care">שירות ותחזוקה</a><a href="#works">פרויקטים</a><a href="#faq">שאלות נפוצות</a><a href="#price">הצעת מחיר</a></nav><p>אתר קונספט. החברה, מספר הטלפון והפרויקטים בדיוניים, והתמונות נוצרו בבינה מלאכותית.</p></footer>
+<footer><nav aria-label="תחתון"><a href="#top">מעלה</a><a href="#fault">בזמן תקלה</a><a href="#care">שירות ותחזוקה</a><a href="#works">פרויקטים</a><a href="#faq">שאלות נפוצות</a><a href="#price">הצעת מחיר</a></nav><p>אתר קונספט. החברה, מספר הטלפון והפרויקטים בדיוניים, והתמונות נוצרו בבינה מלאכותית.</p><p class="by">אופיין, עוצב ונבנה על ידי <b>רחלי כץ</b> <a href="mailto:rajelita15@gmail.com" dir="ltr">rajelita15@gmail.com</a></p></footer>
 <script src="live.js"></script>
 <script src="care.js"></script>
 <script src="works.js"></script>
