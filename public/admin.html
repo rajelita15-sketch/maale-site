@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>מעלה | ניהול בקשות</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<div class="gate" id="gate"><i></i><i></i>
+<main class="card" id="card" hidden>
+<p class="logo"><svg width="28" height="32" viewBox="0 0 26 30" aria-hidden="true"><rect x="1.5" y="1.5" width="23" height="27" rx="6" fill="none" stroke="#171b1d" stroke-width="3"/><path d="M13 8l6 8H7z" fill="#d44100"/><path d="M8 21h10" stroke="#171b1d" stroke-width="3" stroke-linecap="round"/></svg>מעלה</p>
+<h1 id="gt">כניסה לניהול</h1><p id="gp"></p>
+<form id="login" novalidate><input type="text" name="username" value="admin" autocomplete="username" hidden>
+<label for="pw" id="pwl">סיסמה</label><input type="password" id="pw" autocomplete="current-password">
+<div id="pw2b" hidden><label for="pw2">הסיסמה שוב</label><input type="password" id="pw2" autocomplete="new-password"></div>
+<p class="err" id="gerr" role="alert"></p><button class="btn" id="go">להיכנס</button></form>
+<a href="/">לאתר מעלה</a>
+</main></div>
+
+<div id="app" hidden>
+<header><a class="logo" href="#"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><rect x="1.5" y="1.5" width="23" height="27" rx="6" fill="none" stroke="#171b1d" stroke-width="3"/><path d="M13 8l6 8H7z" fill="#d44100"/><path d="M8 21h10" stroke="#171b1d" stroke-width="3" stroke-linecap="round"/></svg>מעלה</a>
+<nav aria-label="ניהול"><a href="/" target="_blank" rel="noopener">לאתר</a><button type="button" id="csv">הורדה לאקסל</button><button type="button" id="chg">החלפת סיסמה</button><button type="button" id="out">יציאה</button></nav></header>
+<div class="demo" id="demo" hidden><p>הבקשות שמסומנות "דוגמה" נוספו כדי שאפשר יהיה לנסות את המערכת.</p><button type="button" id="undemo">למחוק את הדוגמאות</button></div>
+<main class="desk">
+<section class="list" aria-labelledby="lh"><h1 id="lh" tabindex="-1">בקשות</h1>
+<label class="vh" for="q">חיפוש לפי כתובת, שם או טלפון</label><input type="search" id="q" placeholder="כתובת, שם או טלפון">
+<div class="tabs" id="tabs" role="group" aria-label="סינון לפי שלב"></div>
+<ul id="rows"></ul><p class="none" id="none" hidden></p></section>
+<section class="one" id="one" aria-live="off"><div class="pickme" id="pickme"><div class="ph"><img src="/img/cabin.jpg" alt=""></div><p>בחרו בקשה מהרשימה כדי לראות את הפרטים.</p></div><article id="art" hidden></article></section>
+</main></div>
+
+<dialog id="ask" aria-labelledby="askh"><form method="dialog"><h2 id="askh"></h2><p id="askp"></p><div class="acts"><button class="btn" value="yes" id="asky"></button><button class="btn line" value="no" autofocus>ביטול</button></div></form></dialog>
+<dialog id="pass" aria-labelledby="ph"><form id="passf" novalidate><h2 id="ph">החלפת סיסמה</h2><input type="text" name="username" value="admin" autocomplete="username" hidden>
+<label for="p0">הסיסמה הנוכחית</label><input type="password" id="p0" autocomplete="current-password"><label for="p1">סיסמה חדשה, 10 תווים לפחות</label><input type="password" id="p1" autocomplete="new-password">
+<p class="err" id="perr" role="alert"></p><div class="acts"><button class="btn">להחליף</button><button class="btn line" type="button" id="pno">ביטול</button></div></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+<section class="paper" id="paper" aria-hidden="true"></section>
+<script src="/admin.js"></script>
+</body></html>

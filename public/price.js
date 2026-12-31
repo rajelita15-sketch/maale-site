@@ -1,7 +1,7 @@
 // הצעת מחיר: שלוש שאלות מול דלתות מעלית, והצילום שמאחוריהן לפי התשובות
 {
 const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const form=$('form'),sets=all('fieldset',form),dots=all('li',$('prog')),box=$('gbox'),pic=$('scn');let step=0,far=0,sent=null,need='b1';
+const form=$('form'),sets=all('fieldset',form),dots=all('li',$('prog')),box=$('gbox'),pic=$('scn');let step=0,far=0,sent=null,need='b1',key='';
 const v=i=>$(i).value.trim(),got=n=>form.querySelector(`[name=${n}]:checked`)?.value,none=()=>$('k3').checked;
 
 // הדלתות. התמונה מתחלפת רק כשהן סגורות
@@ -15,21 +15,24 @@ new ResizeObserver(fit).observe(box);new IntersectionObserver((e,o)=>{if(e[0].is
 const err=(m,id)=>{$('err').textContent=m;all('[aria-invalid]',form).forEach(e=>e.removeAttribute('aria-invalid'));if(id){$(id).setAttribute('aria-invalid','true');$(id).focus()}return !m};
 const draw=()=>{$('box-lifts').hidden=none();$('box-plan').hidden=none()};
 const show=(n,user)=>{step=n;far=Math.max(far,n);sets.forEach((s,i)=>s.hidden=i!==n);dots.forEach((l,i)=>{l.className=i===n?'on':i<n?'past':'';const b=l.firstElementChild;b.disabled=i>far;i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
-  $('back').hidden=!n;$('next').textContent=n<2?'להמשיך':'לסיים את הבקשה';if(n===1&&none()&&!all('[name=need]:checked',form).length){$('b4').checked=true;need='b4'}draw();err('');if(!user)return;look();top_()};
+  $('back').hidden=!n;$('next').textContent=n<2?'להמשיך':'לשלוח את הבקשה';if(n===1&&none()&&!all('[name=need]:checked',form).length){$('b4').checked=true;need='b4'}draw();err('');if(!user)return;look();top_()};
 const top_=()=>{if(innerWidth<900)scrollTo({top:box.getBoundingClientRect().top+scrollY-84,behavior:calm?'instant':'smooth'});else if(scrollY>40)scrollTo({top:0})};
 const num=(i,m)=>Number.isInteger(+v(i))&&+v(i)>=1&&+v(i)<=m;
 const ok=n=>n===0?(!got('kind')?err('בחרו איזה בניין יש אצלכם.','k1'):!v('address')?err('חסרה כתובת הבניין.','address'):!num('floors',99)?err('כתבו מספר קומות בין 1 ל-99.','floors'):!none()&&!num('lifts',30)?err('כתבו מספר מעליות בין 1 ל-30.','lifts'):err('')):n===1?(all('[name=need]:checked',form).length?err(''):err('בחרו לפחות דבר אחד שצריך.','b1')):!v('name')?err('חסר שם מלא.','name'):!/^0\d{8,9}$/.test(v('tel').replace(/[\s-]/g,''))?err('כתבו מספר טלפון ישראלי תקין, למשל 0500000000.','tel'):err('');
-// המבנה שישמש בהמשך את המערכת: בניין, מעליות, איש קשר, פנייה
+// המבנה שהמערכת שומרת: בניין, מעליות, איש קשר, פנייה
 const collect=()=>({building:{kind:got('kind'),address:v('address'),floors:+v('floors')},elevators:{count:none()?0:+v('lifts')},contact:{name:v('name'),role:got('role')||'',phone:v('tel'),when:got('when')||''},request:{type:'quote',needs:all('[name=need]:checked',form).map(c=>c.value),plan:none()?'':got('plan')||'',createdAt:Date.now()}});
 const finish=()=>{const{building:b,elevators:e,contact:c,request:q}=sent,rows=[['הבניין',`${b.kind}, ${b.address}`],['קומות',b.floors],['מעליות',e.count||'אין עדיין'],['מה צריך',q.needs.join(', ')],['מסלול',q.plan],['לחזור אל',[c.name,c.role].filter(Boolean).join(', ')],['טלפון',c.phone],['מתי נוח',c.when]].filter(r=>r[1]);
   $('sum').replaceChildren(...rows.map(([a,t])=>{const d=document.createElement('div'),x=document.createElement('dt'),y=document.createElement('dd');x.textContent=a;y.textContent=t;d.append(x,y);return d}));form.hidden=true;$('done').hidden=false};
-form.addEventListener('submit',e=>{e.preventDefault();if(!ok(step))return;if(step<2){show(step+1,true);sets[step].querySelector('input').focus({preventScroll:true});return}sent=collect();finish();look();top_();$('done').focus({preventScroll:true})});
+form.addEventListener('submit',e=>{e.preventDefault();if(!ok(step))return;if(step<2){show(step+1,true);sets[step].querySelector('input').focus({preventScroll:true});return}post()});
+// הבקשה נשמרת במערכת הניהול. המפתח מאפשר לתקן אותה מאותו דפדפן בלי ליצור כפילות
+const post=async()=>{const b=$('next');if(b.disabled)return;const d=collect();b.disabled=true;b.textContent='שולחים…';let m='לא הצלחנו לשלוח. בדקו את החיבור ונסו שוב.';
+  try{const r=await fetch('/api/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,key})}),a=await r.json();if(!r.ok){m=a.error||m;throw 0}key=a.key;sent=d;finish();look();top_();$('done').focus({preventScroll:true})}catch{$('err').textContent=m}finally{b.disabled=false;b.textContent=step<2?'להמשיך':'לשלוח את הבקשה'}};
 $('back').addEventListener('click',()=>show(step-1,true));
 $('prog').addEventListener('click',e=>{const n=dots.indexOf(e.target.closest('li'));if(n<0||n===step||n>far)return;for(let i=step;i<n;i++)if(!ok(i)){if(i!==step){show(i,true);ok(i)}return}show(n,true)});
 form.addEventListener('change',e=>{if(e.target.name==='need')need=e.target.checked?e.target.id:all('[name=need]:checked',form).pop()?.id||'b1';draw();look()});
 form.addEventListener('input',()=>$('err').textContent&&err(''));
 $('fix').addEventListener('click',()=>{sent=null;form.hidden=false;$('done').hidden=true;show(0,true)});
-$('again').addEventListener('click',()=>{form.reset();sent=null;far=0;need='b1';form.hidden=false;$('done').hidden=true;show(0,true)});
+$('again').addEventListener('click',()=>{form.reset();sent=null;key='';far=0;need='b1';form.hidden=false;$('done').hidden=true;show(0,true)});
 
 // פלוס ומינוס, גם בדף הבית
 const glow=()=>$('glow').style.setProperty('--lux',Math.min(1.25,.5+v('hf')*.07));
