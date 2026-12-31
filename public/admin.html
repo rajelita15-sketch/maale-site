@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>מעלה | ניהול בקשות</title>
+<title>מעלה | ניהול האתר</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/admin.css">
@@ -22,16 +22,19 @@
 </main></div>
 
 <div id="app" hidden>
-<header><a class="logo" href="#"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><rect x="1.5" y="1.5" width="23" height="27" rx="6" fill="none" stroke="#171b1d" stroke-width="3"/><path d="M13 8l6 8H7z" fill="#d44100"/><path d="M8 21h10" stroke="#171b1d" stroke-width="3" stroke-linecap="round"/></svg>מעלה</a>
-<nav aria-label="ניהול"><a href="/" target="_blank" rel="noopener">לאתר</a><button type="button" id="csv">הורדה לאקסל</button><button type="button" id="chg">החלפת סיסמה</button><button type="button" id="out">יציאה</button></nav></header>
+<header><a class="logo" href="#"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><rect x="1.5" y="1.5" width="23" height="27" rx="6" fill="none" stroke="#171b1d" stroke-width="3"/><path d="M13 8l6 8H7z" fill="#d44100"/><path d="M8 21h10" stroke="#171b1d" stroke-width="3" stroke-linecap="round"/></svg><span class="bname">מעלה</span></a>
+<nav aria-label="ניהול" id="tabsnav"><a href="#" data-s="requests">בקשות</a><a href="#projects" data-s="projects">פרויקטים</a><a href="#site" data-s="site">תוכן ותמונות</a><a href="#settings" data-s="settings">הגדרות</a></nav>
+<div class="far"><a href="/" target="_blank" rel="noopener">לאתר</a><button type="button" class="outb">יציאה</button></div></header>
 <div class="demo" id="demo" hidden><p>הבקשות שמסומנות "דוגמה" נוספו כדי שאפשר יהיה לנסות את המערכת.</p><button type="button" id="undemo">למחוק את הדוגמאות</button></div>
-<main class="desk">
+<main class="desk" id="s-requests">
 <section class="list" aria-labelledby="lh"><h1 id="lh" tabindex="-1">בקשות</h1>
 <label class="vh" for="q">חיפוש לפי כתובת, שם או טלפון</label><input type="search" id="q" placeholder="כתובת, שם או טלפון">
 <div class="tabs" id="tabs" role="group" aria-label="סינון לפי שלב"></div>
-<ul id="rows"></ul><p class="none" id="none" hidden></p></section>
+<ul id="rows"></ul><p class="none" id="none" hidden></p><button type="button" class="txt" id="csv">להוריד את כל הבקשות לאקסל</button></section>
 <section class="one" id="one" aria-live="off"><div class="pickme" id="pickme"><div class="ph"><img src="/img/cabin.jpg" alt=""></div><p>בחרו בקשה מהרשימה כדי לראות את הפרטים.</p></div><article id="art" hidden></article></section>
-</main></div>
+</main>
+<main class="desk" id="s-edit" hidden><section class="list" id="el"></section><section class="one" id="eo"></section></main>
+<main class="set" id="s-settings" hidden></main></div>
 
 <dialog id="ask" aria-labelledby="askh"><form method="dialog"><h2 id="askh"></h2><p id="askp"></p><div class="acts"><button class="btn" value="yes" id="asky"></button><button class="btn line" value="no" autofocus>ביטול</button></div></form></dialog>
 <dialog id="pass" aria-labelledby="ph"><form id="passf" novalidate><h2 id="ph">החלפת סיסמה</h2><input type="text" name="username" value="admin" autocomplete="username" hidden>
@@ -40,4 +43,5 @@
 <div class="toast" id="toast" role="status"></div>
 <section class="paper" id="paper" aria-hidden="true"></section>
 <script src="/admin.js"></script>
+<script src="/admin-site.js"></script>
 </body></html>

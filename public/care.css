@@ -23,6 +23,7 @@ header nav a[aria-current]{background:var(--g);color:#fff}
 .car{position:absolute;left:257px;width:182px;height:236px;background:url(img/car.jpg) center/100% 100%;box-shadow:0 0 26px 8px #000b,0 26px 30px #000c}
 .car::before{content:"";position:absolute;inset:-70px -110px -90px;background:radial-gradient(closest-side,#ffb56a66,#ffb56a00);mix-blend-mode:screen;opacity:var(--open);pointer-events:none}
 .car b{position:absolute;top:20px;height:205px;width:79px;background-size:100% 100%}.car b:first-child{left:12px;background-image:url(img/leaf-l.jpg);clip-path:inset(0 0 0 calc(var(--open)*93%));transform:translateX(calc(var(--open)*-93%))}.car b:last-child{right:12px;background-image:url(img/leaf-r.jpg);clip-path:inset(0 calc(var(--open)*93%) 0 0);transform:translateX(calc(var(--open)*93%))}
+.draw.own .world{width:100%;height:100%}.draw.own .car,.draw.own u,.draw.own::after{display:none}
 .draw::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--lx,50%) var(--ly,50%),#0000 0 30%,#080a0b9e 80%);opacity:var(--dim,0);transition:opacity .5s;pointer-events:none}
 @media(min-width:760px){.draw{border-radius:0 var(--r) var(--r) 0}.stops{padding-block:0}}
 

@@ -1,9 +1,10 @@
 {
   "name": "maale",
-  "main": "src/worker.js",
+  "main": "src/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/", "/api/*", "/photo/*"] },
   "d1_databases": [{ "binding": "DB", "database_name": "maale", "database_id": "ee2ca4ef-a677-4c70-96fa-bc3988c203ff" }],
+  "kv_namespaces": [{ "binding": "PHOTOS", "id": "0bfa5fe00ef14385954bdd20805a98cd" }],
   "ratelimits": [
     { "name": "FORM_LIMIT", "namespace_id": "4101", "simple": { "limit": 6, "period": 60 } },
     { "name": "LOGIN_LIMIT", "namespace_id": "4102", "simple": { "limit": 6, "period": 60 } }

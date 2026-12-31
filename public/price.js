@@ -6,8 +6,9 @@ const v=i=>$(i).value.trim(),got=n=>form.querySelector(`[name=${n}]:checked`)?.v
 
 // הדלתות. התמונה מתחלפת רק כשהן סגורות
 const POS={stone:'40% 50%',lobby:'16% 50%','addon-old':'44% 50%',addon:'44% 50%',motor:'41% 50%',ropes:'50% 50%',doors:'46% 50%',tech:'50% 50%',cabin:'48% 50%'};
+const own=n=>$('scenes').querySelector(`[data-photo="price.${n}"]`).dataset;
 const nap=t=>new Promise(r=>setTimeout(r,t));let cur='',run=0;
-const scene=async n=>{if(n===cur)return;cur=n;const me=++run;box.classList.remove('open');const i=new Image;i.src=`img/${n}.jpg`;await Promise.all([i.decode().catch(()=>{}),nap(calm?0:580)]);if(me!==run)return;pic.src=i.src;pic.style.objectPosition=POS[n];box.classList.add('open')};
+const scene=async n=>{if(n===cur)return;cur=n;const me=++run;box.classList.remove('open');const i=new Image;i.src=own(n).src;await Promise.all([i.decode().catch(()=>{}),nap(calm?0:580)]);if(me!==run)return;pic.src=i.src;pic.style.objectPosition=own(n).pos||POS[n];box.classList.add('open')};
 const look=()=>scene(sent?'cabin':step===0?(none()?'addon-old':$('k2').checked?'lobby':'stone'):step===1?({b1:'motor',b2:'ropes',b3:'doors',b4:'addon'})[need]:'tech');
 const fit=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w)return;const k=Math.max(w/590,h/720),X=Math.min(0,Math.max(w-590*k,w/2-295*k)),Y=Math.min(0,Math.max(h-720*k,h/2-(h<420?300:350)*k));box.firstElementChild.style.transform=`translate(${X}px,${Y}px) scale(${k})`};
 new ResizeObserver(fit).observe(box);new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(look,calm?0:450)}}).observe(box);

@@ -6,7 +6,9 @@ const stops=[...document.querySelectorAll('.intro,.stop')];
 const K=[[555,400,1.08,1],[555,96,1.7,0],[700,350,1.3,0],[803,690,1.65,1],[1067,955,1.75,1],[1112,1150,1.7,0]];
 let v=[...K[0]],want=[...K[0]],at=0,raf=0,cycle=0;
 ropes.forEach((r,i)=>r.style.left=[326,336,354,364][i]+'px');
-const put=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w)return;const[cb,cy,z,op]=v,k=Math.max(w/720,h/1280)*z,X=Math.min(0,Math.max(w-720*k,w/2-348*k)),Y=Math.min(0,Math.max(h-1280*k,h/2-cy*k)),top=cb-236;
+// תמונה אחרת של פיר: בלי התא שמותאם לצילום המקורי, והגלילה יורדת לאורך התמונה
+const shot=world.querySelector('img'),own=shot.getAttribute('src').startsWith('/photo/');if(own)box.classList.add('own');
+const put=()=>{if(own){shot.style.objectPosition=`50% ${((v[1]-96)/1054*100).toFixed(2)}%`;return}const w=box.clientWidth,h=box.clientHeight;if(!w)return;const[cb,cy,z,op]=v,k=Math.max(w/720,h/1280)*z,X=Math.min(0,Math.max(w-720*k,w/2-348*k)),Y=Math.min(0,Math.max(h-1280*k,h/2-cy*k)),top=cb-236;
   world.style.transform=`translate(${X}px,${Y}px) scale(${k})`;car.style.top=top+'px';
   // ברגע הדלתות: נפתחות, מתחילות להיסגר ונפתחות שוב
   const wob=cycle>0?.55*Math.sin(Math.PI*Math.min(1,cycle)):0;car.style.setProperty('--open',Math.max(0,Math.min(1,op-wob)).toFixed(3));

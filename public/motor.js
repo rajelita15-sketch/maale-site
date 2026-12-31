@@ -86,5 +86,6 @@ const go=tex=>{
   new IntersectionObserver(e=>{seen=e[0].isIntersecting;wake()}).observe(box);
   cv.addEventListener('webglcontextlost',()=>{halt=true;cv.remove();btn.hidden=true});
   box.motor={at(s){halt=true;t=0;a=0;while(t<s-1e-6)step(Math.min(1/60,s-t));draw()}};wake()};
-if(quiet)plain();else{const tex=new Image;tex.onload=()=>go(tex);tex.onerror=plain;tex.src='img/motor-base.jpg'}
+// התנועה מותאמת לתמונה המקורית, ולכן תמונה אחרת מוצגת כמו שהיא
+if(quiet||img.getAttribute('src').startsWith('/photo/'))plain();else{const tex=new Image;tex.onload=()=>go(tex);tex.onerror=plain;tex.src='img/motor-base.jpg'}
 }
